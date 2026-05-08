@@ -1,0 +1,40 @@
+
+══════════════════════════════════════════════════════════════
+  ANÁLISIS FÍSICO
+══════════════════════════════════════════════════════════════
+  Modo:             mixed
+  Cargas totales:   50 (N/2 pos, N/2 neg si mixtas)
+  Energía inicial:  U₀ = -1.4706 J
+  Energía final:    Uf = -59928.7092 J
+  TRABAJO (W):   +59927.2386 J
+  Reducción:        4074890.9%
+  Movs. aceptados:  1247
+  Convergencia:    NO
+  Distancia prom:  10.8360 m
+  Desv. estándar: 5.2641 m
+  Distancia min:   0.0001 m
+  Distancia max:    22.5352 m
+
+  TRABAJO REALIZADO POR EL CAMPO:
+    W = -(U_f - U_0) = U_0 - U_f = +59927.2386 J
+    El sistema liberó 59927.24 J de energía al minimizar U.
+    Este trabajo es la energía que el campo eléctrico liberó
+    al reorganizar las cargas hacia configuraciones de menor energía.
+
+  CARGAS DE SIGNOS OPUESTOS (atracción + repulsión):
+  • Pares +/−: se atraen (contribución U < 0 al total).
+  • Pares ++/−−: se repelen (contribución U > 0).
+  • El sistema minimiza U acercando cargas opuestas y separando iguales.
+  • Configuración final: formación de "dipolos" o cadenas
+    alternadas +−+−, maximizando atracción neta.
+  • Energía final = -59928.7092 (NEGATIVA: atracción domina)
+  • V(x,y) tiene zonas positivas (cerca de +) y negativas (cerca de −).
+  • El campo E⃗ va de cargas + hacia cargas − (dipolar).
+  • |E⃗| máximo entre pares de cargas opuestas adyacentes.
+
+  COMPARACIÓN INICIAL → FINAL:
+  • Inicial: posiciones aleatorias, alta energía.
+  • Final:   estructura ordenada, energía mínima local.
+  • El algoritmo converge porque solo acepta ΔU < 0.
+══════════════════════════════════════════════════════════════
+
