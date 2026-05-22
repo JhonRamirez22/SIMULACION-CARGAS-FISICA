@@ -1,70 +1,72 @@
-# Simulación de Cargas Eléctricas y Minimización de Energía
-**Universidad Cooperativa de Colombia — Física II**
-Docente: M.Sc. Alejandro Molina
+# Simulacion de Cargas Electricas — Proyecto Fisica III
+**Universidad Cooperativa de Colombia**
 
 ---
 
-## Cómo ejecutar en macOS
+## Algoritmo
 
-### Opción 1 — Doble click (más fácil)
-1. Abre Finder y navega hasta esta carpeta
-2. Haz clic derecho en **`Ejecutar_Simulacion.command`**
-3. Selecciona **"Abrir"** → confirma en el diálogo de seguridad
-4. El programa instala dependencias automáticamente y corre la simulación
-5. Al terminar, se abre la carpeta `outputs/` con todos los resultados
+El proyecto implementa el algoritmo exacto especificado:
 
-### Opción 2 — Terminal
+1. Seleccionar una carga aleatoria
+2. Moverla una distancia aleatoria en [0, delta] en una direccion aleatoria
+3. Aceptar el movimiento solo si:
+   - Permanece dentro del dominio [-L, L] x [-L, L]
+   - Reduce la energia total del sistema (dU < 0)
+
+## Como ejecutar
+
+### Opcion 1 — Analisis completo (linea de comandos)
 ```bash
-cd ruta/a/esta/carpeta
+cd /Users/jhon/Documents/FISICA
 pip3 install numpy matplotlib pillow
 python3 simulacion_cargas.py
 ```
 
----
+### Opcion 2 — Interfaz grafica (GUI)
+```bash
+python3 app_gui.py
+```
 
-## Archivos del proyecto
-
-| Archivo | Descripción |
-|---------|-------------|
-| `simulacion_cargas.py` | Código principal de la simulación |
-| `Ejecutar_Simulacion.command` | Lanzador doble-click para macOS |
-| `prompt_gemini.txt` | Prompt completo para Gemini 2.5 Pro |
-| `outputs/` | Resultados generados (PNG + GIF) |
+### Opcion 3 — Doble click (macOS)
+Abrir `Ejecutar_Simulacion.command`
 
 ---
 
-## Resultados generados
+## Requisitos del proyecto y archivos generados
 
-| Archivo | Contenido |
-|---------|-----------|
-| `01_pos_inicial_final.png` | Config. inicial vs final (cargas +) |
-| `02_pos_energia.png` | Curva U(t) cargas positivas |
-| `03_pos_potencial.png` | Mapa de calor V(x,y) |
-| `04_pos_campo.png` | Campo eléctrico E⃗ con flechas |
-| `05_pos_animacion.gif` | Video de la evolución |
-| `06_mix_inicial_final.png` | Config. inicial vs final (mixtas) |
-| `07_mix_energia.png` | Curva U(t) cargas mixtas |
-| `08_mix_potencial.png` | Mapa de calor V(x,y) mixtas |
-| `09_mix_campo.png` | Campo eléctrico E⃗ mixtas |
-| `10_mix_animacion.gif` | Video evolución mixtas |
-| `11_comparacion_positivas.png` | 5 semillas diferentes (positivas) |
-| `12_comparacion_mixtas.png` | 5 semillas diferentes (mixtas) |
-| `13_sensibilidad_delta.png` | U_final vs δ para ambos modos |
+| Requisito del proyecto | Archivo generado |
+|-------------------------|-------------------|
+| Configuracion inicial vs final (scatter rojo/azul) | `pos_01_inicial_final.png`, `mix_01_inicial_final.png` |
+| U(t) vs iteracion aceptada | `pos_02_energia.png`, `mix_02_energia.png` |
+| Histograma de energias U_t | `pos_03_energia_hist.png`, `mix_03_energia_hist.png` |
+| Energia vs distancia promedio | `pos_04_energia_vs_dist.png`, `mix_04_energia_vs_dist.png` |
+| Mapa de calor V(x,y) + V_max/V_min | `pos_05_potencial.png`, `mix_05_potencial.png` |
+| Campo electrico (vectores + mapa de calor) | `pos_06_campo.png`, `mix_06_campo.png` |
+| Mapa U(x,y) con carga movil | `pos_07_carga_movil.png`, `mix_07_carga_movil.png` |
+| Datos CSV (iteracion, energia, posiciones) | `pos_08_datos.csv`, `mix_08_datos.csv` |
+| Video de evolucion (GIF) | `pos_09_animacion.gif`, `mix_09_animacion.gif` |
+| Animacion del potencial V(x,y) | `pos_10_potencial_anim.gif`, `mix_10_potencial_anim.gif` |
+| Comparacion U(t) con diferentes semillas | `comp_01_evolucion_pos.png`, `comp_01_evolucion_mix.png` |
+| Comparacion histogramas de energia | `comp_02_hist_pos.png`, `comp_02_hist_mix.png` |
 
 ---
 
-## Fórmulas implementadas
+## Formulas implementadas
 
 ```
-U     = k · Σ(i<j) qi·qj / |ri − rj|       (energía total)
-ΔU    = k·qi · Σ(j≠i) qj·(1/r_new − 1/r_old)  (cambio O(N))
-V(r)  = k · Σi qi / |r − ri|               (potencial)
-E⃗(r)  = k · Σi qi·(r−ri) / |r−ri|³         (campo)
+U     = k * Sum(i<j) qi*qj / |ri - rj|         (energia total)
+dU    = k*qi * Sum(j!=i) qj*(1/r_new - 1/r_old) (cambio de energia O(N))
+V(r)  = k * Sum_i qi / |r - ri|                  (potencial electrico)
+E(r)  = k * Sum_i qi * (r - ri) / |r - ri|^3     (campo electrico)
 ```
 
 ---
 
-## Tiempo estimado de ejecución
+## Parametros por defecto
 
-- MacBook M1/M2: ~3-4 minutos
-- MacBook Intel: ~5-8 minutos
+- N = 50 cargas
+- L = 10.0 (dominio [-10, 10] x [-10, 10])
+- delta = 0.5 (desplazamiento maximo)
+- max_iter = 200,000
+- K = 1.0 (constante de Coulomb normalizada)
+- Semillas para comparacion: [42, 137, 256, 512, 1024]
